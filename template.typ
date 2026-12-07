@@ -36,6 +36,7 @@
 #let entry(title: "", org: "", location: "", date: "", body) = {
   grid(
     columns: (1fr, auto),
+    column-gutter: 1em,
     row-gutter: 0.4em,
     [*#title*#if org != "" [, #org]],
     align(right, text(fill: luma(90), date)),
