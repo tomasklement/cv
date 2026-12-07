@@ -4,31 +4,31 @@
 
 ## Soubory
 
-| Soubor         | K čemu je                                                    |
-| -------------- | ------------------------------------------------------------ |
-| `cv.typ`       | Obsah CV (texty, pozice, vzdělání, dovednosti)               |
-| `template.typ` | Vzhled: stránka, písmo, barva, funkce `cv` a `entry`         |
-| `Makefile`     | Zkratky pro kompilaci                                        |
-| `cv.pdf`       | Výstup; je v `.gitignore`, do gitu se neukládá               |
+| Soubor                 | K čemu je                                            |
+| ---------------------- | ---------------------------------------------------- |
+| `tomas_klement_cv.typ` | Obsah CV (texty, pozice, vzdělání, dovednosti)       |
+| `template.typ`         | Vzhled: stránka, písmo, barva, funkce `cv` a `entry` |
+| `Makefile`             | Zkratky pro kompilaci                                |
+| `tomas_klement_cv.pdf` | Výstup; je v `.gitignore`, do gitu se neukládá       |
 
 ## Kompilace
 
 ```sh
-make          # jednorázově vytvoří cv.pdf
+make          # jednorázově vytvoří tomas_klement_cv.pdf
 make watch    # překompiluje při každém uložení (ukončit Ctrl+C)
-make clean    # smaže cv.pdf
+make clean    # smaže tomas_klement_cv.pdf
 ```
 
 Totéž bez `make`:
 
 ```sh
-typst compile cv.typ               # -> cv.pdf
-typst compile cv.typ jiny-nazev.pdf
-typst watch cv.typ
+typst compile tomas_klement_cv.typ               # -> tomas_klement_cv.pdf
+typst compile tomas_klement_cv.typ jiny-nazev.pdf
+typst watch tomas_klement_cv.typ
 ```
 
-Při psaní se hodí nechat běžet `make watch` a mít `cv.pdf` otevřené v prohlížeči
-PDF, který se sám obnovuje (Náhled na macOS to umí).
+Při psaní se hodí nechat běžet `make watch` a mít `tomas_klement_cv.pdf` otevřené
+v prohlížeči PDF, který se sám obnovuje (Náhled na macOS to umí).
 
 ## Instalace a aktualizace Typstu
 
@@ -38,7 +38,7 @@ brew upgrade typst
 typst --version
 ```
 
-## Úprava obsahu (`cv.typ`)
+## Úprava obsahu (`tomas_klement_cv.typ`)
 
 Hlavička (jméno, titul, kontakty) se nastavuje nahoře v `#show: cv.with(...)`.
 
@@ -106,9 +106,9 @@ součástí Typstu, není třeba nic instalovat.
 ## Další výstupy
 
 ```sh
-typst compile cv.typ cv.png --ppi 200              # obrázek (jedna strana)
-typst compile cv.typ "cv-{p}.png" --ppi 200        # obrázek pro každou stranu
-typst compile cv.typ --pages 1                     # jen první strana
+typst compile tomas_klement_cv.typ tomas_klement_cv.png --ppi 200  # obrázek (jedna strana)
+typst compile tomas_klement_cv.typ "tomas_klement_cv-{p}.png" --ppi 200  # obrázek pro každou stranu
+typst compile tomas_klement_cv.typ --pages 1  # jen první strana
 ```
 
 ## Git
@@ -116,6 +116,6 @@ typst compile cv.typ --pages 1                     # jen první strana
 ```sh
 git status
 git diff
-git add cv.typ template.typ
+git add tomas_klement_cv.typ template.typ
 git commit -m "popis změny"
 ```
