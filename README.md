@@ -1,36 +1,36 @@
 # CV
 
-Životopis sázený v [Typstu](https://typst.app/docs/).
+A résumé typeset with [Typst](https://typst.app/docs/).
 
-## Soubory
+## Files
 
-| Soubor                 | K čemu je                                            |
-| ---------------------- | ---------------------------------------------------- |
-| `tomas_klement_cv.typ` | Obsah CV (texty, pozice, vzdělání, dovednosti)       |
-| `template.typ`         | Vzhled: stránka, písmo, barva, funkce `cv` a `entry` |
-| `Makefile`             | Zkratky pro kompilaci                                |
-| `tomas_klement_cv.pdf` | Výstup; je v `.gitignore`, do gitu se neukládá       |
+| File                   | Purpose                                                  |
+| ---------------------- | -------------------------------------------------------- |
+| `tomas_klement_cv.typ` | CV content (text, positions, education, skills)          |
+| `template.typ`         | Layout: page, font, colour, the `cv` and `entry` helpers |
+| `Makefile`             | Build shortcuts                                          |
+| `tomas_klement_cv.pdf` | Output; listed in `.gitignore`, not committed            |
 
-## Kompilace
+## Building
 
 ```sh
-make          # jednorázově vytvoří tomas_klement_cv.pdf
-make watch    # překompiluje při každém uložení (ukončit Ctrl+C)
-make clean    # smaže tomas_klement_cv.pdf
+make          # build tomas_klement_cv.pdf once
+make watch    # rebuild on every save (stop with Ctrl+C)
+make clean    # delete tomas_klement_cv.pdf
 ```
 
-Totéž bez `make`:
+The same without `make`:
 
 ```sh
-typst compile tomas_klement_cv.typ               # -> tomas_klement_cv.pdf
-typst compile tomas_klement_cv.typ jiny-nazev.pdf
+typst compile tomas_klement_cv.typ                  # -> tomas_klement_cv.pdf
+typst compile tomas_klement_cv.typ other-name.pdf
 typst watch tomas_klement_cv.typ
 ```
 
-Při psaní se hodí nechat běžet `make watch` a mít `tomas_klement_cv.pdf` otevřené
-v prohlížeči PDF, který se sám obnovuje (Náhled na macOS to umí).
+While writing, keep `make watch` running and `tomas_klement_cv.pdf` open in a
+PDF viewer that reloads on change (Preview on macOS does).
 
-## Instalace a aktualizace Typstu
+## Installing and updating Typst
 
 ```sh
 brew install typst
@@ -38,77 +38,77 @@ brew upgrade typst
 typst --version
 ```
 
-## Úprava obsahu (`tomas_klement_cv.typ`)
+## Editing content (`tomas_klement_cv.typ`)
 
-Hlavička (jméno, titul, kontakty) se nastavuje nahoře v `#show: cv.with(...)`.
+The header (name, title, contacts) is set at the top in `#show: cv.with(...)`.
 
-Sekce je nadpis první úrovně:
+A section is a first-level heading:
 
 ```typst
 = Experience
 ```
 
-Položka s datem (práce, škola):
+A dated entry (job, school):
 
 ```typst
 #entry(
   title: "Senior Frontend Developer",
-  org: "Firma",              // nepovinné
-  location: "Plzeň",         // nepovinné
+  org: "Company",            // optional
+  location: "Pilsen",        // optional
   date: "Jan 2019 – present",
 )[
-  - První bod.
-  - Druhý bod.
+  - First point.
+  - Second point.
   - _Vue 3, TypeScript_
 ]
 ```
 
-Položka bez popisu končí prázdnými závorkami `[]`.
+An entry without a description ends with empty brackets `[]`.
 
-### Syntaxe, která se hodí
+### Useful syntax
 
-| Zápis          | Výsledek                                  |
-| -------------- | ----------------------------------------- |
-| `*tučně*`      | **tučně**                                 |
-| `_kurzíva_`    | _kurzíva_                                 |
-| `- text`       | odrážka                                   |
-| `\` na konci   | zalomení řádku                            |
-| `--`           | pomlčka (–)                               |
-| `~`            | nezlomitelná mezera                       |
-| `\@`, `\#`     | doslovný znak `@`, `#`                    |
-| `// text`      | komentář                                  |
-| `link("https://…")[text]` | odkaz                          |
+| Markup                    | Result               |
+| ------------------------- | -------------------- |
+| `*bold*`                  | **bold**             |
+| `_italic_`                | _italic_             |
+| `- text`                  | bullet point         |
+| `\` at end of line        | line break           |
+| `--`                      | en dash (–)          |
+| `~`                       | non-breaking space   |
+| `\@`, `\#`                | literal `@`, `#`     |
+| `// text`                 | comment              |
+| `link("https://…")[text]` | link                 |
 
-## Úprava vzhledu (`template.typ`)
+## Editing the layout (`template.typ`)
 
-| Co                    | Kde                                             |
-| --------------------- | ----------------------------------------------- |
-| Barva zvýraznění      | `#let accent = rgb("#1f4e79")`                  |
-| Okraje a formát       | `set page(paper: "a4", margin: ...)`            |
-| Písmo a velikost      | `set text(font: ..., size: 10.5pt, lang: "en")` |
-| Řádkování, zarovnání  | `set par(justify: true, leading: 0.6em)`        |
-| Vzhled nadpisů sekcí  | `show heading.where(level: 1)`                  |
-| Rozložení položky     | funkce `entry`                                  |
+| What                     | Where                                           |
+| ------------------------ | ----------------------------------------------- |
+| Accent colour            | `#let accent = rgb("#1f4e79")`                  |
+| Margins and paper size   | `set page(paper: "a4", margin: ...)`            |
+| Font and size            | `set text(font: ..., size: 10.5pt, lang: "en")` |
+| Line spacing, alignment  | `set par(justify: true, leading: 0.6em)`        |
+| Section heading style    | `show heading.where(level: 1)`                  |
+| Entry layout             | the `entry` function                            |
 
-Když CV přeteče na druhou stranu, nejrychleji pomůže zmenšit `size`, `leading`
-nebo svislý okraj `y`.
+If the CV spills onto a second page, the quickest fix is to reduce `size`,
+`leading`, or the vertical margin `y`.
 
-## Písma
+## Fonts
 
 ```sh
-typst fonts                 # seznam písem, která Typst vidí
+typst fonts                 # list the fonts Typst can see
 typst fonts | grep -i libertinus
 ```
 
-Šablona používá Libertinus Serif, záložní je New Computer Modern; obě jsou
-součástí Typstu, není třeba nic instalovat.
+The template uses Libertinus Serif with New Computer Modern as a fallback; both
+ship with Typst, so nothing needs to be installed.
 
-## Další výstupy
+## Other outputs
 
 ```sh
-typst compile tomas_klement_cv.typ tomas_klement_cv.png --ppi 200  # obrázek (jedna strana)
-typst compile tomas_klement_cv.typ "tomas_klement_cv-{p}.png" --ppi 200  # obrázek pro každou stranu
-typst compile tomas_klement_cv.typ --pages 1  # jen první strana
+typst compile tomas_klement_cv.typ tomas_klement_cv.png --ppi 200        # image (single page)
+typst compile tomas_klement_cv.typ "tomas_klement_cv-{p}.png" --ppi 200  # one image per page
+typst compile tomas_klement_cv.typ --pages 1                             # first page only
 ```
 
 ## Git
@@ -117,5 +117,5 @@ typst compile tomas_klement_cv.typ --pages 1  # jen první strana
 git status
 git diff
 git add tomas_klement_cv.typ template.typ
-git commit -m "popis změny"
+git commit -m "describe the change"
 ```
