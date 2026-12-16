@@ -6,11 +6,13 @@
   name: "",
   title: "",
   contacts: (),
+  lang: "en",
+  doc-title: "CV",
   body,
 ) = {
-  set document(title: name + " – CV", author: name)
+  set document(title: name + " – " + doc-title, author: name)
   set page(paper: "a4", margin: (x: 1.8cm, y: 1.6cm))
-  set text(font: ("Libertinus Serif", "New Computer Modern"), size: 10.5pt, lang: "en")
+  set text(font: ("Libertinus Serif", "New Computer Modern"), size: 10.5pt, lang: lang)
   set par(justify: true, leading: 0.6em)
 
   show heading.where(level: 1): it => {

@@ -4,30 +4,32 @@ A résumé typeset with [Typst](https://typst.app/docs/).
 
 ## Files
 
-| File                   | Purpose                                                  |
-| ---------------------- | -------------------------------------------------------- |
-| `tomas_klement_cv.typ` | CV content (text, positions, education, skills)          |
-| `template.typ`         | Layout: page, font, colour, the `cv` and `entry` helpers |
-| `Makefile`             | Build shortcuts                                          |
-| `tomas_klement_cv.pdf` | Output; listed in `.gitignore`, not committed            |
+| File                      | Purpose                                                  |
+| ------------------------- | -------------------------------------------------------- |
+| `tomas_klement_cv_en.typ` | English CV content (text, positions, education, skills)  |
+| `tomas_klement_cv_cs.typ` | Czech CV content                                         |
+| `template.typ`            | Layout: page, font, colour, the `cv` and `entry` helpers |
+| `Makefile`                | Build shortcuts                                          |
+| `*.pdf`                   | Output; listed in `.gitignore`, not committed            |
 
 ## Building
 
 ```sh
-make          # build tomas_klement_cv.pdf once
-make watch    # rebuild on every save (stop with Ctrl+C)
-make clean    # delete tomas_klement_cv.pdf
+make          # build both PDFs (English and Czech) once
+make watch    # rebuild the English CV on every save (stop with Ctrl+C)
+make watch-cs # the same for the Czech CV
+make clean    # delete both PDFs
 ```
 
 The same without `make`:
 
 ```sh
-typst compile tomas_klement_cv.typ                  # -> tomas_klement_cv.pdf
-typst compile tomas_klement_cv.typ other-name.pdf
-typst watch tomas_klement_cv.typ
+typst compile tomas_klement_cv_en.typ                  # -> tomas_klement_cv_en.pdf
+typst compile tomas_klement_cv_en.typ other-name.pdf
+typst watch tomas_klement_cv_en.typ
 ```
 
-While writing, keep `make watch` running and `tomas_klement_cv.pdf` open in a
+While writing, keep `make watch` (or `make watch-cs`) running and the PDF open in a
 PDF viewer that reloads on change (Preview on macOS does).
 
 ## Installing and updating Typst
@@ -38,7 +40,11 @@ brew upgrade typst
 typst --version
 ```
 
-## Editing content (`tomas_klement_cv.typ`)
+## Editing content (`tomas_klement_cv_en.typ`, `tomas_klement_cv_cs.typ`)
+
+Both files share the same structure; keep them in sync when changing content.
+The language is set by `lang:` (and the PDF title suffix by `doc-title:`) in
+`cv.with(...)`.
 
 The header (name, title, contacts) is set at the top in `#show: cv.with(...)`.
 
@@ -85,7 +91,7 @@ An entry without a description ends with empty brackets `[]`.
 | ------------------------ | ----------------------------------------------- |
 | Accent colour            | `#let accent = rgb("#1f4e79")`                  |
 | Margins and paper size   | `set page(paper: "a4", margin: ...)`            |
-| Font and size            | `set text(font: ..., size: 10.5pt, lang: "en")` |
+| Font and size            | `set text(font: ..., size: 10.5pt, lang: lang)` |
 | Line spacing, alignment  | `set par(justify: true, leading: 0.6em)`        |
 | Section heading style    | `show heading.where(level: 1)`                  |
 | Entry layout             | the `entry` function                            |
@@ -106,9 +112,9 @@ ship with Typst, so nothing needs to be installed.
 ## Other outputs
 
 ```sh
-typst compile tomas_klement_cv.typ tomas_klement_cv.png --ppi 200        # image (single page)
-typst compile tomas_klement_cv.typ "tomas_klement_cv-{p}.png" --ppi 200  # one image per page
-typst compile tomas_klement_cv.typ --pages 1                             # first page only
+typst compile tomas_klement_cv_en.typ tomas_klement_cv_en.png --ppi 200        # image (single page)
+typst compile tomas_klement_cv_en.typ "tomas_klement_cv_en-{p}.png" --ppi 200  # one image per page
+typst compile tomas_klement_cv_en.typ --pages 1                             # first page only
 ```
 
 ## Git
@@ -116,6 +122,6 @@ typst compile tomas_klement_cv.typ --pages 1                             # first
 ```sh
 git status
 git diff
-git add tomas_klement_cv.typ template.typ
+git add tomas_klement_cv_en.typ tomas_klement_cv_cs.typ template.typ
 git commit -m "describe the change"
 ```
